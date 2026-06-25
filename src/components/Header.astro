@@ -1,0 +1,41 @@
+---
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  style="
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  "
+>
+  <nav class="container" style="display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; padding-bottom: 1rem;">
+    <a href="/" style="font-size: 1.25rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 0.5rem;">
+      <span style="color: var(--accent);">✦</span> Aurora Daily
+    </a>
+    <div style="display: flex; gap: 1.5rem; align-items: center;">
+      <a
+        href="/"
+        style={currentPath === "/" ? "color: var(--accent); font-weight: 600;" : "color: var(--text-secondary);"}
+      >
+        Home
+      </a>
+      <a
+        href="/about"
+        style={currentPath.startsWith("/about") ? "color: var(--accent); font-weight: 600;" : "color: var(--text-secondary);"}
+      >
+        About
+      </a>
+      <a
+        href="/rss.xml"
+        style="color: var(--text-secondary);"
+        title="RSS Feed"
+      >
+        RSS
+      </a>
+    </div>
+  </nav>
+</header>

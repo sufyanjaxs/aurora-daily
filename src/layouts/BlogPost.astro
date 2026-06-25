@@ -1,0 +1,41 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import type { CollectionEntry } from "astro:content";
+
+export interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const { title, description, pubDate, tags, image } = post.data;
+---
+
+<BaseLayout title={`${title} — Aurora Daily`} description={description} image={image}>
+  <article class="post-content">
+    <header style="margin-bottom: 2.5rem;">
+      <h1>{title}</h1>
+      <div class="post-meta">
+        <time datetime={pubDate.toISOString()}>
+          {pubDate.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+        </time>
+        {tags.length > 0 && (
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+            {tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
+    <Content />
+    <hr />
+    <div style="margin-top: 1.5rem; font-size: 0.875rem; color: var(--text-secondary); text-align: center;">
+      Thanks for reading! See you in the next post.
+    </div>
+  </article>
+</BaseLayout>
